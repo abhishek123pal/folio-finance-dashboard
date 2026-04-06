@@ -1,0 +1,40 @@
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 40; animation: fadeIn var(--anim); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.drawer { position: fixed; top: 0; left: 0; height: 100%; width: 260px; background: var(--bg2); border-right: 1px solid var(--bd); z-index: 50; display: flex; flex-direction: column; transform: translateX(-100%); transition: transform var(--anim); box-shadow: var(--shadow); }
+.drawer.open { transform: translateX(0); }
+
+.logo { padding: 16px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--bd); min-height: 60px; }
+.logoMark { width: 30px; height: 30px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 14px; color: #071208; font-weight: 700; flex-shrink: 0; }
+.logoName { font-family: var(--font-display); font-size: 17px; color: var(--tx); }
+
+.nav { padding: 12px 10px; flex: 1; }
+.groupLabel { font-size: 10px; color: var(--tx3); text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 8px 4px; }
+.navItem { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: var(--radius-sm); cursor: pointer; color: var(--ni-color); font-size: 14px; font-weight: 500; margin-bottom: 2px; transition: all var(--anim); border: none; background: none; width: 100%; text-align: left; }
+.icon { flex-shrink: 0; display: flex; }
+.navItem:hover { background: var(--bg3); color: var(--tx); }
+.navItem.active { background: var(--green-bg); color: var(--green); }
+
+.bottom { padding: 12px 10px; border-top: 1px solid var(--bd); display: flex; flex-direction: column; gap: 10px; }
+.controlGroup { display: flex; flex-direction: column; gap: 5px; }
+.controlLabel { font-size: 10px; color: var(--tx3); text-transform: uppercase; letter-spacing: 0.07em; }
+.roleSelect { background: var(--btn-alt-bg); border: 1px solid var(--btn-alt-border); color: var(--btn-alt-txt); padding: 8px 10px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; outline: none; width: 100%; color-scheme: light dark; }
+[data-theme="light"] .roleSelect { color-scheme: light; }
+.themeRow { display: flex; align-items: center; justify-content: space-between; }
+.themeLabel { font-size: 13px; color: var(--tx2); }
+.toggle { width: 34px; height: 18px; background: var(--bg4); border-radius: 9px; cursor: pointer; position: relative; transition: background var(--anim); border: none; flex-shrink: 0; }
+.toggleOn { background: var(--green); }
+.toggle::after { content: ''; position: absolute; width: 14px; height: 14px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: transform var(--anim); }
+.toggleOn::after { transform: translateX(16px); }
+
+/* Drawer is conditionally mounted by App.jsx via useBreakpoint.
+   Always displayed as flex when mounted — only on tablet/mobile. */
+
+.userRow { display: flex; align-items: center; gap: 10px; padding: 8px 4px 12px; border-bottom: 1px solid var(--bd); margin-bottom: 4px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+.avatarFallback { width: 32px; height: 32px; border-radius: 50%; background: var(--green-bg); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.userInfo { min-width: 0; }
+.userName  { font-size: 13px; font-weight: 600; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.userEmail { font-size: 11px; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.logoutBtn { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: var(--radius-sm); cursor: pointer; color: var(--red); font-size: 13px; font-weight: 500; border: none; background: none; width: 100%; text-align: left; transition: all var(--anim); }
+.logoutBtn:hover { background: var(--red-bg); }

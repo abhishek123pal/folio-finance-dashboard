@@ -1,0 +1,127 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  transition: background var(--anim);
+}
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.logoMark {
+  width: 36px;
+  height: 36px;
+  background: var(--green);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #071208;
+  font-weight: 700;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--tx);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--tx);
+  margin-bottom: 8px;
+}
+
+.sub {
+  font-size: 14px;
+  color: var(--tx2);
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.googleBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--bg3);
+  border: 1px solid var(--bd2);
+  border-radius: var(--radius-sm);
+  color: var(--tx);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--anim);
+  margin-bottom: 16px;
+}
+.googleBtn:hover:not(:disabled) {
+  background: var(--bg4);
+  border-color: var(--bd3);
+  transform: translateY(-1px);
+}
+.googleBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Spinner for loading state */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--bd3);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error {
+  font-size: 13px;
+  color: var(--red);
+  background: var(--red-bg);
+  border: 1px solid rgba(240,82,82,0.25);
+  border-radius: var(--radius-xs);
+  padding: 10px 14px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.terms {
+  font-size: 11px;
+  color: var(--tx3);
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+@media (max-width: 479px) {
+  .card { padding: 32px 20px; }
+  .heading { font-size: 20px; }
+}

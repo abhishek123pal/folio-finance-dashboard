@@ -1,0 +1,106 @@
+.page { animation: fadeUp var(--anim) both; display: flex; flex-direction: column; gap: 14px; }
+
+/* Cards */
+.cardsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.statCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transition: all var(--anim);
+  animation: fadeUp 0.3s ease both;
+  cursor: default;
+}
+.statCard:hover {
+  border-color: var(--border3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.statIcon  { font-size: 18px; margin-bottom: 10px; }
+.statLabel { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 5px; }
+.statValue { font-size: 21px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.statChange { font-size: 11px; }
+
+/* Charts */
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+}
+
+.chartCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  transition: background var(--anim);
+}
+
+.chartHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.chartTitle { font-size: 13px; font-weight: 600; color: var(--text); }
+.chartSub   { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+.chartWrap { position: relative; }
+.chartWrap canvas { display: block; }
+
+/* Donut legend */
+.donutLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.barLegend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.legendDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cardsRow  { grid-template-columns: repeat(2, 1fr); }
+  .chartsRow { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 440px) {
+  .cardsRow { grid-template-columns: 1fr 1fr; }
+}
+
+/* Responsive overrides */
+@media (max-width: 899px) {
+  .cardsRow  { grid-template-columns: repeat(2, 1fr); }
+  .chartsRow { grid-template-columns: 1fr; }
+}
+@media (max-width: 479px) {
+  .cardsRow   { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .statCard   { padding: 12px 13px; }
+  .statValue  { font-size: 17px; }
+}

@@ -1,0 +1,112 @@
+.topbar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--bd);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  flex-shrink: 0;
+  transition: background var(--anim);
+  gap: 10px;
+}
+
+.left  { display: flex; align-items: center; gap: 10px; }
+.right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+/* Hamburger — no media query needed; App.jsx controls rendering */
+.hamburger {
+  background: var(--btn-alt-bg);
+  border: 1px solid var(--btn-alt-border);
+  color: var(--btn-alt-txt);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--anim);
+}
+.hamburger:hover {
+  background: var(--btn-alt-hover-bg);
+  color: var(--btn-alt-hover-txt);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--tx);
+}
+
+/* Search */
+.searchWrap { position: relative; }
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tx3);
+  pointer-events: none;
+}
+.searchInput {
+  background: var(--bg3);
+  border: 1px solid var(--filter-border);
+  color: var(--tx);
+  padding: 7px 10px 7px 30px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  outline: none;
+  width: 190px;
+  transition: all var(--anim);
+}
+.searchInput:focus { border-color: var(--filter-focus); width: 230px; }
+.searchInput::placeholder { color: var(--tx3); }
+
+/* Theme toggle (mobile topbar) — no media query; App.jsx controls rendering */
+.themeToggle {
+  width: 34px;
+  height: 18px;
+  background: var(--bg4);
+  border-radius: 9px;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--anim);
+  border: none;
+  flex-shrink: 0;
+}
+.themeToggle.toggleOn { background: var(--green); }
+.themeToggle::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform var(--anim);
+}
+.toggleOn::after { transform: translateX(16px); }
+
+/* Role pill */
+.rolePill {
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rolePill.viewer { background: var(--blue-bg);   color: var(--blue); }
+.rolePill.admin  { background: var(--purple-bg); color: var(--purple); }
+
+/* Small screen adjustments */
+@media (max-width: 479px) {
+  .topbar { padding: 0 12px; height: 52px; }
+  .title  { font-size: 16px; }
+  .searchInput { width: 130px; }
+  .searchInput:focus { width: 160px; }
+}

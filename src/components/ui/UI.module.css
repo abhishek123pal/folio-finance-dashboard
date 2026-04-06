@@ -1,0 +1,162 @@
+/* ─── Toast ──────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bg4);
+  border: 1px solid var(--bd3);
+  color: var(--tx);
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow);
+  transform: translateY(70px);
+  opacity: 0;
+  transition: all 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+}
+.toastVisible { transform: translateY(0); opacity: 1; }
+.toastDot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── Modal overlay ───────────────────────────────────────────────
+   Rendered via React Portal directly into document.body so
+   position:fixed is ALWAYS relative to the true viewport —
+   never clipped by an overflow:hidden ancestor.
+─────────────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 9000;
+  display: flex;
+  /* Desktop + tablet: vertically centered, slightly toward top */
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--bd3);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  /* auto margins keep it centred inside the flex overlay */
+  margin: auto;
+  position: relative;
+  /* subtle upward shift so it feels upper-center not dead-center */
+  margin-top: -6vh;
+  animation: modalIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.93) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ─── Tablet: full-width modal ────────────────────────────────── */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 20px 14px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    margin-top: -4vh;
+    padding: 22px 20px;
+  }
+}
+
+/* ─── Mobile: top-anchored so keyboard doesn't cover it ────────── */
+@media (max-width: 479px) {
+  .overlay {
+    align-items: flex-start;
+    padding: 64px 12px 24px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ─── Modal internals ─────────────────────────────────────────── */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--tx);
+}
+.closeBtn {
+  background: var(--bg3);
+  border: 1px solid var(--bd);
+  color: var(--tx2);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--anim);
+}
+.closeBtn:hover { background: var(--bg4); color: var(--tx); }
+
+/* ─── Shimmer ─────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, var(--bg3) 25%, var(--bg4) 50%, var(--bg3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Empty state ─────────────────────────────────────────────── */
+.emptyState { text-align: center; padding: 52px 20px; color: var(--tx3); }
+.emptyEmoji { font-size: 36px; margin-bottom: 12px; opacity: 0.6; }
+.emptyTitle { font-size: 14px; color: var(--tx2); margin-bottom: 4px; }
+.emptySub   { font-size: 12px; color: var(--tx3); }
+
+/* ─── Category tag ────────────────────────────────────────────── */
+.catTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ─── Type pill ───────────────────────────────────────────────── */
+.typePill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
